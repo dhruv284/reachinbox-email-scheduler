@@ -10,6 +10,7 @@ import { syncAllEmailsToElasticsearch } from "./services/search.service";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.routes";
 import { optionalAuth } from "./middleware/auth.middleware";
+import connection from "./config/redis";
 
 
 // Inside app setup (before error handlers):
@@ -38,6 +39,10 @@ app.get("/api/health", (req, res) => {
     success: true,
     message: "ReachInbox API is running",
   });
+});
+app.get("/api/admin/reset-redis", async (_req, res) => {
+  await connection.flushdb();
+  res.json({ success: true, message: "Redis cleared" });
 });
 app.use("/admin/queues", serverAdapter.getRouter());
 void syncAllEmailsToElasticsearch();
