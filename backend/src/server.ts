@@ -18,7 +18,7 @@ async function startServer() {
     await syncAllEmailsToElasticsearch();
 
     if (process.env.RUN_WORKER_IN_PROCESS === "true") {
-      await import("./worker");
+      await import("./worker.js");
     }
 
     app.listen(PORT, () => {
