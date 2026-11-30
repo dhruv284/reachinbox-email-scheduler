@@ -18,9 +18,9 @@ export async function sendEmail(
   }
 
   const transporter = nodemailer.createTransport({
-    host: sender.smtpHost,
-    port: sender.smtpPort,
-    secure: sender.smtpPort === 465,
+    host: process.env.SMTP_HOST || "smtp.ethereal.email",
+    port: Number(process.env.SMTP_PORT) || 2525,
+    secure: false, // true only for 465
 
     auth: {
         user: sender.smtpUser,
