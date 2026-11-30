@@ -1,7 +1,14 @@
 import { Client } from "@elastic/elasticsearch";
 
-const esClient = new Client({
-  node: process.env.ELASTICSEARCH_URL || "http://localhost:9200",
+export const esClient = new Client({
+  node: process.env.ELASTICSEARCH_NODE || "http://localhost:9200",
+  ...(process.env.ELASTICSEARCH_API_KEY
+    ? {
+        auth: {
+          apiKey: process.env.ELASTICSEARCH_API_KEY,
+        },
+      }
+    : {}),
 });
 
 export const EMAIL_INDEX = "reachinbox-emails";
