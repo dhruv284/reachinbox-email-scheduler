@@ -3,7 +3,7 @@ import { X, Upload, Send, Users } from "lucide-react";
 import { apiFetch } from "../api/client";
 
 // Or if you are importing multiple types on the same line:
-import { type Sender, type Email } from "../types";
+import { type Sender } from "../types";
 
 interface Props {
   isOpen: boolean;
