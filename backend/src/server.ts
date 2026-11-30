@@ -16,17 +16,11 @@ async function startServer() {
 
     await recoverScheduledEmails();
     await syncAllEmailsToElasticsearch();
-    await recoverScheduledEmails();
-    await syncAllEmailsToElasticsearch();
 
     if (process.env.RUN_WORKER_IN_PROCESS === "true") {
-      await import("./workers/email.worker");
+      await import("./worker");
     }
 
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-      console.log(`Bull Board dashboard: http://localhost:${PORT}/admin/queues`);
-    });
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
       console.log(`Bull Board dashboard: http://localhost:${PORT}/admin/queues`);
